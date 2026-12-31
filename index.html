@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Chitthi: ek chitthi likho, dost ko bhejo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<meta name="description" content="Purane daakghar mein baithkar typewriter par chitthi likho, laal dabbe mein daalo aur dost ko link bhejo.">
+<meta name="theme-color" content="#3a2a1c">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chitthi ✉ aapke naam">
+<meta property="og:description" content="Ek purani si chitthi, laal dabbe se hokar aayi hai. Kholkar padhiye.">
+<meta property="og:image" content="https://nishtek.in/chitthi/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nishtek.in/chitthi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icon-BXarcbOM.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/tiro-devanagari-hindi-latin-400-normal-BmuUH4rS.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" crossorigin href="./assets/index-CnUMy2qw.css">
+</head>
+<body data-s="load">
+<canvas id="c" tabindex="-1" aria-hidden="true"></canvas>
+<div id="grade" aria-hidden="true"></div>
+<div id="dissolve" aria-hidden="true"></div>
+<div id="tv"></div>
+
+<section id="gate" aria-label="Daakghar ka gate">
+  <h1>Kisi ko chitthi likhe <br>kitne din ho gaye?</h1>
+  <button id="bGate" class="btn red">Gate kholo</button>
+  <p id="gateT" role="status">Daakghar khul raha hai…</p>
+</section>
+<div id="load" role="status">
+  <div class="env" aria-hidden="true"></div>
+  <p id="loadT">Ek chitthi aapke ghar aa rahi hai…</p>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+<div id="pickB" hidden>
+  <button data-k="3" aria-label="Sarkari patr, official letter"></button><button data-k="2" aria-label="Nimantran, invitation"></button><button data-k="1" aria-label="Postcard"></button><button data-k="0" aria-label="Chitthi"></button>
+</div>
+
+<header id="top">
+  <img id="brand" src="./assets/logo-Cf06S5sq.svg?v=5" alt="चिट्ठी Chitthi" width="121" height="61">
+  <span class="sp"></span>
+  <button id="bTv" class="ico" aria-label="Purana TV dekho" hidden><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM8.500 3.500L12 8l3.500-4.500M17 11.500v.01M17 14.500v.01M6.500 10.500h7.500v6H6.500z"/></svg></button>
+  <button id="bSent" class="ico" aria-label="Bheji hui chitthiyan" hidden><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM3 7l9 6.5L21 7"/></svg></button>
+  <button id="bMute" class="ico" aria-label="Awaaz band karo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500z"/><path class="on" d="M15 9.200a4 4 0 0 1 0 5.600M17.500 6.800a7.500 7.500 0 0 1 0 10.400"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+</header>
+
+<main id="ui">
+  <section class="p" data-p="home">
+    <button id="bNew" class="btn red">Chitthi likho</button>
+    <p id="draftNote" class="hint" hidden>Aapki adhoori chitthi yahin rakhi hai.</p>
+  </section>
+
+  <section class="p" data-p="pick"><p class="hint big">Kaagaz chuno</p><button id="bPickX" class="txt">Wapas</button></section>
+
+  <section class="p" data-p="write">
+    <div id="selbar" hidden><button data-e="copy">Copy</button><button data-e="cut">Cut</button><button data-e="paste">Paste</button><button data-e="all">Sab chuno</button></div>
+    <div class="row"><span id="left" aria-live="polite"></span><button id="bSample" class="txt" hidden>Namoona</button><button id="bFold" class="btn red">Chitthi band karo</button></div>
+  </section>
+
+  <section class="p" data-p="address">
+    <form id="form" autocomplete="off" novalidate>
+      <div class="f2"><label>Kiske naam<input id="fTo" maxlength="28" placeholder="Pyaara naam bhi chalega" enterkeyhint="next" autocapitalize="words"></label><label>Kahan<input id="fPlace" maxlength="28" placeholder="Sheher ya gaon" enterkeyhint="next" autocapitalize="words"></label></div>
+      <div class="f3"><label>PIN <em>(marzi)</em><input id="fPin" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="______" enterkeyhint="next"></label><label>Aapka naam<input id="fFrom" maxlength="28" enterkeyhint="next" autocapitalize="words"></label><label>Aap kahan se<input id="fFP" maxlength="22" enterkeyhint="done" autocapitalize="words"></label></div>
+      <p class="hint ink" id="fNote">Ghar ka poora pata mat likhna. Pyaar ka naam aur sheher kaafi hai.</p>
+      <button class="btn red" type="submit">Pata likh diya</button>
+    </form>
+  </section>
+
+  <section class="p" data-p="stamp"><p class="hint big">Mohar ko syahi par rakho, phir chitthi par maaro</p><button id="bStamp" class="btn cream">Mohar lagao</button></section>
+  <section class="p" data-p="post"><p class="hint big">Chitthi ko dabbe ki taraf dhakelo</p><button id="bPost" class="btn cream">Dabbe mein daalo</button></section>
+
+  <section class="p" data-p="receipt"><div class="card">
+    <p class="hint ink big" id="rNote">Jiske paas link hai, woh chitthi padh sakta hai.</p>
+    <div class="row2"><button id="bCopy" class="btn cream">Copy link</button><a id="bWa" class="btn green" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div>
+    <button id="bAgain" class="txt">Ek aur chitthi likho</button></div>
+  </section>
+
+  <section class="p" data-p="tv"><p id="tvHint" class="hint big">TV ka bada knob ghumao</p><button id="bKnob" class="sr">TV chalao</button><button id="bTvX" class="btn cream">Wapas daakghar</button></section>
+
+  <section class="p" data-p="knock"><p class="hint big">Darwaze par koi hai…</p><button id="bKnock" class="btn cream">Dekho kaun hai</button></section>
+  <section class="p" data-p="sealed"><p class="hint big">Kholne ke liye chitthi par tap karo</p><button id="bOpen" class="sr">Chitthi kholo</button></section>
+  <section class="p slow" data-p="read"><div class="row2"><button id="bReply" class="btn red">Jawab likho</button><button id="bSave" class="btn cream">Save as image</button></div></section>
+  <section class="p" data-p="bad"><p class="hint big" id="badT">Yeh chitthi raaste mein kahin bheeg gayi, poori nahi pahunchi. Bhejne wale se kehna, link ek baar phir se bhej dein.</p><button id="bBad" class="btn red">Nayi chitthi likho</button></section>
+  <div id="skip" aria-hidden="true">tap karke aage badho</div>
+</main>
+
+<textarea id="ta" aria-label="Chitthi yahan likho" autocapitalize="sentences" autocomplete="off" autocorrect="on" spellcheck="false" tabindex="-1"></textarea>
+<article id="plain" class="sr" aria-live="polite"></article>
+<div id="toast" role="status"></div>
+
+<dialog id="dSent"><h2>Bheji hui chitthiyan</h2><p class="small">Sirf isi browser mein rakhi hain.</p><ul id="sentL"></ul><button class="btn cream" data-x>Band karo</button></dialog>
+<dialog id="dImg"><img id="imgP" alt="Khuli hui chitthi ki tasveer"><div class="row2"><a id="imgD" class="btn red" download="chitthi.png">Download</a><button class="btn cream" data-x>Band karo</button></div></dialog>
+
+<footer id="foot">Vibecoded by Hemal Shah</footer>
+<noscript>Is chitthi ko kholne ke liye JavaScript chahiye.</noscript>
+<script src="gate.js?v=5" defer></script>
+<script src="app.js?v=5" defer></script>
+</body>
+</html>
+
